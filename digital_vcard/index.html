@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D DAZLE SALON - Digital Visiting Card</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-bg: #4c6051;
+            --card-bg: rgba(76, 96, 81, 0.7);
+            --gold: #d4af37;
+            --gold-light: #f5d76e;
+            --text-light: #f4f4f4;
+            --text-muted: #d0d8d1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--primary-bg);
+            background-image: linear-gradient(rgba(76, 96, 81, 0.8), rgba(76, 96, 81, 0.8)), url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card-container {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 20px rgba(212, 175, 55, 0.1);
+            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            position: relative;
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 100%);
+            z-index: 0;
+        }
+
+        .logo-placeholder {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gold);
+            background: #1a1a1a;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .salon-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--gold);
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .salon-type {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tagline {
+            font-size: 13px;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 1px;
+        }
+
+        .divider {
+            height: 1px;
+            width: 60%;
+            margin: 0 auto;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-section {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .person-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 2px;
+        }
+
+        .person-title {
+            font-size: 12px;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .contact-info {
+            padding: 10px 25px 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            text-decoration: none;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            padding: 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid transparent;
+        }
+
+        .contact-item:hover {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .contact-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+
+        .contact-value {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .action-buttons {
+            display: flex;
+            padding: 0 25px 30px;
+            gap: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 25px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold) 0%, #aa8c2c 100%);
+            color: #121212;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Animation Delays for staggered effect */
+        .stagger-1 { animation: fadeIn 0.5s ease forwards 0.2s; opacity: 0; }
+        .stagger-2 { animation: fadeIn 0.5s ease forwards 0.4s; opacity: 0; }
+        .stagger-3 { animation: fadeIn 0.5s ease forwards 0.6s; opacity: 0; }
+        .stagger-4 { animation: fadeIn 0.5s ease forwards 0.8s; opacity: 0; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="card-header stagger-1">
+            <div class="logo-placeholder">D</div>
+            <h1 class="salon-name">D DAZLE SALON</h1>
+            <div class="salon-type">Unisex Salon &amp; Makeup Studio</div>
+            <div class="tagline">Enhancing Your Natural Beauty</div>
+            <div class="divider"></div>
+        </div>
+
+        <div class="profile-section stagger-2">
+            <h2 class="person-name">Dharrinni Fadale</h2>
+            <div class="person-title">Director</div>
+        </div>
+
+        <div class="contact-info stagger-3">
+            <a href="tel:+919503949956" class="contact-item">
+                <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                <div class="contact-text">
+                    <span class="contact-label">Phone</span>
+                    <span class="contact-value">+91 95039 49956</span>
+                </div>
+            </a>
+
+            <a href="https://instagram.com/ddazlesalon" target="_blank" class="contact-item">
+                <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+                <div class="contact-text">
+                    <span class="contact-label">Instagram</span>
+                    <span class="contact-value">@ddazlesalon</span>
+                </div>
+            </a>
+
+            <a href="https://maps.google.com/?q=G1/G2, Good Life Retail Mall, Beside Reliance Smart Bazar, Tata Housing Road, Boisar East" target="_blank" class="contact-item">
+                <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="contact-text">
+                    <span class="contact-label">Location</span>
+                    <span class="contact-value">G1/G2, Good Life Retail Mall,<br>Beside Reliance Smart Bazar,<br>Tata Housing Road, Boisar East</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="action-buttons stagger-4">
+            <button onclick="saveContact()" class="btn btn-primary">
+                <i class="fas fa-user-plus"></i> Save Contact
+            </button>
+            <a href="https://wa.me/919503949956" target="_blank" class="btn btn-secondary">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function saveContact() {
+            // vCard format content
+            const vCardData = `BEGIN:VCARD\nVERSION:3.0\nFN:Dharrinni Fadale\nTITLE:Director\nORG:D DAZLE SALON - Unisex Salon & Makeup Studio\nTEL;TYPE=WORK,VOICE:+919503949956\nADR;TYPE=WORK:;;G1/G2, Good Life Retail Mall, Beside Reliance Smart Bazar, Tata Housing Road;Boisar East;;;India\nURL:https://instagram.com/ddazlesalon\nNOTE:Enhancing Your Natural Beauty\nEND:VCARD`;
+
+            // Create a Blob containing the vCard data
+            const blob = new Blob([vCardData], { type: 'text/vcard' });
+            const url = URL.createObjectURL(blob);
+            
+            // Create a temporary link element to trigger the download
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Dharrinni_Fadale_DazleSalon.vcf';
+            
+            // Append link to body, click it, and remove it
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Clean up the URL object
+            setTimeout(() => {
+                URL.revokeObjectURL(url);
+            }, 100);
+        }
+    </script>
+</body>
+</html>
