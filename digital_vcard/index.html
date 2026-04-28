@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>D DAZLE SALON - Digital Visiting Card</title>
+    <title>D DAZLE UNISEX SALON AND MAKEUP ACADEMY</title>
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     <!-- Icons -->
@@ -28,7 +28,7 @@
         body {
             font-family: 'Poppins', sans-serif;
             background: var(--primary-bg);
-            background-image: linear-gradient(rgba(76, 96, 81, 0.8), rgba(76, 96, 81, 0.8)), url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=2070&auto=format&fit=crop');
+            background-image: linear-gradient(rgba(76, 96, 81, 0.8), rgba(76, 96, 81, 0.8)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1920&auto=format&fit=crop');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -79,20 +79,15 @@
             z-index: 0;
         }
 
-        .logo-placeholder {
-            width: 90px;
-            height: 90px;
+        .logo-img {
+            width: 100px;
+            height: 100px;
             border-radius: 50%;
             border: 2px solid var(--gold);
             margin: 0 auto 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Playfair Display', serif;
-            font-size: 32px;
-            font-weight: 700;
-            color: var(--gold);
-            background: #1a1a1a;
+            display: block;
+            object-fit: cover;
+            background: #ffffff;
             position: relative;
             z-index: 1;
             box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
@@ -269,15 +264,40 @@
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 380px) {
+            body {
+                padding: 10px;
+            }
+            .card-header {
+                padding: 30px 15px 15px;
+            }
+            .contact-info, .action-buttons {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+            .action-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .salon-name {
+                font-size: 22px;
+            }
+            .logo-img {
+                width: 80px;
+                height: 80px;
+            }
+        }
     </style>
 </head>
 <body>
 
     <div class="card-container">
         <div class="card-header stagger-1">
-            <div class="logo-placeholder">D</div>
+            <img src="logo.png" alt="D Dazle Logo" class="logo-img">
             <h1 class="salon-name">D DAZLE SALON</h1>
-            <div class="salon-type">Unisex Salon &amp; Makeup Studio</div>
+            <div class="salon-type">Unisex Salon & Makeup Academy</div>
             <div class="tagline">Enhancing Your Natural Beauty</div>
             <div class="divider"></div>
         </div>
@@ -321,21 +341,12 @@
                 <i class="fab fa-whatsapp"></i> WhatsApp
             </a>
         </div>
-        
-        <div class="action-buttons stagger-4" style="padding-top: 0; margin-top: -15px;">
-            <a href="makeup.html" class="btn btn-secondary" style="border-color: rgba(212, 175, 55, 0.3);">
-                <i class="fas fa-gem"></i> Makeup Studio
-            </a>
-            <a href="salon.html" class="btn btn-secondary" style="border-color: rgba(212, 175, 55, 0.3);">
-                <i class="fas fa-cut"></i> Unisex Salon
-            </a>
-        </div>
     </div>
 
     <script>
         function saveContact() {
             // vCard format content
-            const vCardData = `BEGIN:VCARD\nVERSION:3.0\nFN:Dharrinni Fadale\nTITLE:Director\nORG:D DAZLE SALON - Unisex Salon & Makeup Studio\nTEL;TYPE=WORK,VOICE:+919503949956\nADR;TYPE=WORK:;;G1/G2, Good Life Retail Mall, Beside Reliance Smart Bazar, Tata Housing Road;Boisar East;;;India\nURL:https://instagram.com/ddazlesalon\nNOTE:Enhancing Your Natural Beauty\nEND:VCARD`;
+            const vCardData = `BEGIN:VCARD\nVERSION:3.0\nFN:Dharrinni Fadale\nTITLE:Director\nORG:D DAZLE UNISEX SALON AND MAKEUP ACADEMY\nTEL;TYPE=WORK,VOICE:+919503949956\nADR;TYPE=WORK:;;G1/G2, Good Life Retail Mall, Beside Reliance Smart Bazar, Tata Housing Road;Boisar East;;;India\nURL:https://instagram.com/ddazlesalon\nNOTE:Enhancing Your Natural Beauty\nEND:VCARD`;
 
             // Create a Blob containing the vCard data
             const blob = new Blob([vCardData], { type: 'text/vcard' });
